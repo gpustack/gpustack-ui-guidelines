@@ -2,8 +2,8 @@
 # Copy to .github/workflows/sync-ui-guidelines.yml in each adopting repository.
 #
 # Pulls skills and OpenCodeReview rules from the public gpustack/gpustack-ui-guidelines
-# repository on a daily schedule or on demand (`gh workflow run sync-ui-guidelines.yml`),
-# requiring no cross-repository PAT.
+# repository on demand (Actions UI -> "Run workflow" or
+# `gh workflow run sync-ui-guidelines.yml`), requiring no cross-repository PAT.
 #
 # Prerequisite in target repository settings:
 #   Settings -> Actions -> General -> Workflow permissions ->
@@ -12,8 +12,6 @@
 name: Sync UI Guidelines
 
 on:
-  schedule:
-    - cron: '0 2 * * *'
   workflow_dispatch:
     inputs:
       ref:

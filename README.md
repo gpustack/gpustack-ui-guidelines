@@ -25,7 +25,7 @@ gpustack-ui-guidelines/
 ├── opencodereview/
 │   └── rule.json                             # Synced to .opencodereview/rule.json for org PR review bot
 ├── templates/
-│   ├── sync-ui-guidelines.yml                # Pull-based sync workflow for adopting UI repos (daily + on-demand)
+│   ├── sync-ui-guidelines.yml                # On-demand pull sync workflow for adopting UI repos (`workflow_dispatch`)
 │   ├── code-review.yml                       # Caller workflow for gpustack/.github reusable code-review.yml
 │   └── agents-snippet.md                     # Reference block to include in target repos' CLAUDE.md / AGENTS.md
 ├── scripts/
@@ -47,7 +47,7 @@ gpustack-ui-guidelines/
 ## How It Works
 
 1. **Edit in one place**: Update rules, component choices, or visual guidelines only in this public repository (`gpustack/gpustack-ui-guidelines`) and run `node scripts/validate.mjs`.
-2. **Pull-based sync into adopting UI repos**: Each adopting repository copies `templates/sync-ui-guidelines.yml` into `.github/workflows/sync-ui-guidelines.yml`. On a daily schedule or on demand (`gh workflow run sync-ui-guidelines.yml -R <owner/repo>`), it opens or updates a `chore/sync-ui-guidelines` PR syncing:
+2. **On-demand pull sync into adopting UI repos**: Each adopting repository copies `templates/sync-ui-guidelines.yml` into `.github/workflows/sync-ui-guidelines.yml`. Whenever guidelines change, trigger it manually (Actions UI → **Run workflow**, or `gh workflow run sync-ui-guidelines.yml -R <owner/repo>`) to open or update a `chore/sync-ui-guidelines` PR syncing:
    - `skills/*` → `.claude/skills/*` (plus relative symlinks in `.agents/skills/*` for Codex / Antigravity discovery)
    - `opencodereview/rule.json` → `.opencodereview/rule.json`
    Because sync is pull-based from this public repository, adopting repositories need **no cross-repository PAT** and private repositories are never referenced here.
